@@ -40,6 +40,9 @@ server/             LiveKit SFU (docker compose) + token service (Node)
 ## Build
 Android Studio (Ladybug or newer) or `./gradlew :app:assembleDebug`. minSdk 29, target/compile 35.
 
+CI: `.github/workflows/android.yml` builds the debug APK and runs the unit tests on every push to
+`main` and every pull request. The APK is attached to each run as the `ridelink-debug-apk` artifact.
+
 SFU: `cd server && cp .env.example .env` (set the key/secret, mirrored in `livekit.yaml`), then
 `docker compose up -d`, and put TLS (Caddy, nginx) in front of ports 7880 and 8080.
 
