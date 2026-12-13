@@ -1,0 +1,2 @@
+-keep class livekit.org.webrtc.** { *; }
+-keep class io.livekit.android.** { *; }

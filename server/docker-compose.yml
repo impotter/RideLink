@@ -1,0 +1,21 @@
+# RIDE LINK internet backend: LiveKit SFU + token service.
+# Put both behind TLS (e.g. Caddy) in production: Android should use wss:// and https://.
+services:
+  livekit:
+    image: livekit/livekit-server:latest
+    command: --config /etc/livekit.yaml
+    restart: unless-stopped
+    network_mode: host          # simplest for UDP media; or publish 7880/tcp, 7881/tcp, 7882/udp
+    volumes:
+      - ./livekit.yaml:/etc/livekit.yaml:ro
+
+  token:
+    build: ./token-server
+    restart: unless-stopped
+    environment:
+      LIVEKIT_API_KEY: ${LIVEKIT_API_KEY:?set in .env}
+      LIVEKIT_API_SECRET: ${LIVEKIT_API_SECRET:?set in .env}
+      # Optional shared secret riders type into the app as part of the token URL (?k=...)
+      RIDELINK_ACCESS_KEY: ${RIDELINK_ACCESS_KEY:-}
+    ports:
+      - "8080:8080"

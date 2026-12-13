@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">RIDE LINK</string>
+    <string name="notif_channel">Ride session</string>
+</resources>
